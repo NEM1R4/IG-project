@@ -4,6 +4,10 @@ const redis = Redis.fromEnv();
 const ADMIN_PASS = "mypass123";
 
 export default async function handler(req, res) {
+  if (!redis) {
+    return res.status(500).json({ error: "Redis not configured. Set UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN in Vercel." });
+  }
+
   if (req.query.pass !== ADMIN_PASS)
     return res.status(401).json({ error: "bad pass" });
 
